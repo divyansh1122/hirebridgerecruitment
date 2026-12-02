@@ -1,0 +1,89 @@
+# Decap CMS configuration: edit Insights articles and job listings at /admin.
+# Changes are committed to the Git repository and deployed automatically.
+# Setup steps: see docs/CONTENT.md
+
+backend:
+  name: github
+  repo: YOUR-GITHUB-ORG/hirebridgerecruitment # <-- set to the real repository before use
+  branch: main
+  base_url: https://hirebridge360.com
+  auth_endpoint: api/cms/auth
+
+# For local editing without GitHub: run `npx decap-server` alongside `npm run dev`.
+local_backend: true
+
+publish_mode: editorial_workflow
+media_folder: public/uploads
+public_folder: /uploads
+site_url: https://hirebridge360.com
+display_url: https://hirebridge360.com
+logo_url: /logo.svg
+
+collections:
+  - name: insights
+    label: Insights articles
+    label_singular: Article
+    folder: content/insights
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    filter: { field: "title", pattern: ".+" }
+    summary: "{{title}} ({{status}})"
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Description, name: description, widget: text, hint: "One or two sentences for search results and article cards." }
+      - label: Category
+        name: category
+        widget: select
+        options:
+          - Recruitment Trends
+          - AI in Talent Acquisition
+          - Salary and Compensation Trends
+          - Startup Hiring
+          - Leadership Recruitment
+          - Technology Hiring
+          - Talent Market Insights
+          - Employer Branding
+          - Workforce and HR Technology
+      - { label: Publication date, name: date, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - { label: Last updated, name: updated, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false, required: false }
+      - { label: Author, name: author, widget: string, default: "HireBridge360 Editorial Team" }
+      - { label: Featured, name: featured, widget: boolean, default: false, required: false }
+      - { label: Cover image, name: image, widget: image, required: false, hint: "Optional. A generated cover is used if empty. Avoid generic stock photos." }
+      - { label: Cover image description, name: imageAlt, widget: string, required: false }
+      - label: Status
+        name: status
+        widget: select
+        default: draft
+        options: [draft, published]
+        hint: "Drafts never appear on the live site."
+      - { label: Body, name: body, widget: markdown }
+
+  - name: jobs
+    label: Job listings
+    label_singular: Job
+    folder: content/jobs
+    create: true
+    slug: "{{slug}}"
+    extension: md
+    format: frontmatter
+    filter: { field: "title", pattern: ".+" }
+    summary: "{{title}}, {{location}} ({{status}})"
+    fields:
+      - { label: Job title, name: title, widget: string }
+      - { label: Company, name: company, widget: string, hint: "Use 'Confidential' if the client must not be named." }
+      - { label: Location, name: location, widget: string }
+      - { label: Experience, name: experience, widget: string, hint: "For example, 6–9 years" }
+      - label: Employment type
+        name: employmentType
+        widget: select
+        options: [Full-time, Contract, Temporary, Part-time]
+      - { label: Posted on, name: posted, widget: datetime, format: "YYYY-MM-DD", date_format: "YYYY-MM-DD", time_format: false }
+      - label: Status
+        name: status
+        widget: select
+        default: open
+        options: [open, closed]
+        hint: "Only verified, live openings should be set to open."
+      - { label: Job description, name: body, widget: markdown }

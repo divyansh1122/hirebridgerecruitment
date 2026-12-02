@@ -1,0 +1,30 @@
+[Unit]
+Description=HireBridge360 website (Next.js)
+After=network.target
+
+[Service]
+Type=simple
+User=hirebridge
+Group=hirebridge
+WorkingDirectory=/opt/hirebridge360/current
+EnvironmentFile=/etc/hirebridge360.env
+ExecStart=/opt/hirebridge360/node /opt/hirebridge360/current/server.js
+Restart=always
+RestartSec=5
+# Keep the website from competing with the trading services on this host
+MemoryMax=400M
+CPUQuota=50%
+Nice=10
+IOSchedulingClass=idle
+# Hardening
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadOnlyPaths=/opt/hirebridge360
+ProtectKernelTunables=true
+ProtectControlGroups=true
+RestrictSUIDSGID=true
+
+[Install]
+WantedBy=multi-user.target
