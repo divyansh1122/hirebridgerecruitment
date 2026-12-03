@@ -2,6 +2,7 @@ import { BrainCircuit, Compass, UserRoundCheck } from "lucide-react";
 import { ButtonLink } from "@/components/ui/Button";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { CtaBand } from "@/components/sections/CtaBand";
+import { JourneyTimeline } from "@/components/sections/JourneyTimeline";
 import { PageHero } from "@/components/sections/PageHero";
 import { values } from "@/content/company";
 import { EXPERIENCE_YEARS } from "@/content/site";
@@ -40,6 +41,51 @@ export default function AboutPage() {
         title="Built on Recruitment Experience. Driven by Intelligent Technology."
         lead="HireBridge360 brings together years of recruitment expertise, deep industry understanding and a technology-first approach to talent acquisition."
       />
+
+      {/* Our story */}
+      <Section tone="white" labelledBy="story-heading">
+        <div className="grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-4">
+            <h2 id="story-heading" className="text-h2 font-bold lg:sticky lg:top-28">
+              Our story
+            </h2>
+          </div>
+          <div className="prose-hb text-[1.12rem] lg:col-span-8">
+            <p className="text-[1.3rem] leading-relaxed font-medium text-navy">
+              HireBridge360&rsquo;s journey began in 2010 with a focus on recruitment and talent acquisition.
+            </p>
+            <p>
+              Over the years, the team developed experience working with startups, high-growth businesses and
+              established enterprises, supporting hiring across technology, product, sales, marketing,
+              leadership and corporate functions.
+            </p>
+            <p>
+              As recruitment evolved, so did the approach. Digital sourcing, data-driven hiring and emerging AI
+              technologies opened new opportunities to make talent acquisition more efficient and intelligent.
+            </p>
+            <p>
+              In 2024 and 2025, the focus increasingly shifted towards building a technology-enabled recruitment
+              ecosystem combining human expertise with intelligent workflows.
+            </p>
+            <p>
+              In 2026, the business formally incorporated as a Private Limited Company, marking an important step
+              towards building a structured recruitment and talent technology organisation under the
+              HireBridge360 brand.
+            </p>
+          </div>
+        </div>
+      </Section>
+
+      {/* Journey */}
+      <Section tone="navy" labelledBy="journey-heading">
+        <SectionHeader
+          id="journey-heading"
+          onDark
+          title="The journey so far"
+          intro="Milestones in the team's recruitment journey. HireBridge360 was formally incorporated in 2026; the years before reflect the experience that shaped it."
+        />
+        <JourneyTimeline />
+      </Section>
 
       {/* Mission and vision */}
       <Section labelledBy="mission-heading">

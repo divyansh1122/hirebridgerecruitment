@@ -107,6 +107,55 @@ export const processSteps = [
   },
 ];
 
+/* ---------- About: journey timeline ----------
+ * GUARDRAIL: these milestones describe the team's recruitment journey and
+ * collective experience. HireBridge360 was formally incorporated in 2026; the
+ * entity did not exist as a company before then. Verify the incorporation year
+ * before publication.
+ */
+export const journey = [
+  {
+    year: "2010",
+    title: "The beginning",
+    body: "The recruitment journey begins, with a focus on connecting businesses with the right talent.",
+  },
+  {
+    year: "2013",
+    title: "Building recruitment expertise",
+    body: "Experience widens across multiple industries and functional domains.",
+  },
+  {
+    year: "2016",
+    title: "Growing with businesses",
+    body: "Deeper expertise in scaling teams for growing businesses and established organisations.",
+  },
+  {
+    year: "2019",
+    title: "High-growth talent solutions",
+    body: "Stronger capability across technology, sales, product, leadership and corporate functions.",
+  },
+  {
+    year: "2022",
+    title: "Digital-first recruitment",
+    body: "Modern recruitment technology, digital sourcing and data-driven hiring practices become part of the work.",
+  },
+  {
+    year: "2024",
+    title: "An AI-powered recruitment vision",
+    body: "Work starts on a technology-led approach that combines human expertise with AI.",
+  },
+  {
+    year: "2025",
+    title: "Building the next generation of recruitment",
+    body: "Focus on intelligent sourcing, automated workflows and scalable talent solutions.",
+  },
+  {
+    year: "2026",
+    title: "Formal incorporation",
+    body: "The business vision comes together under the HireBridge360 brand as a Private Limited Company.",
+  },
+];
+
 /* ---------- Values ---------- */
 export const values = [
   {
