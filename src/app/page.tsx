@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ButtonLink } from "@/components/ui/Button";
-import { StatusBadge } from "@/components/ui/Badge";
 import { Section, SectionHeader } from "@/components/ui/Section";
 import { ClientsSection } from "@/components/sections/ClientsSection";
 import { CtaBand } from "@/components/sections/CtaBand";
@@ -9,7 +8,6 @@ import { ProcessExplorer } from "@/components/sections/ProcessExplorer";
 import { SolutionGrid } from "@/components/sections/SolutionGrid";
 import { HeroBridge } from "@/components/visuals/HeroBridge";
 import { credibility, whyPoints } from "@/content/company";
-import { products, statusMeta } from "@/content/products";
 import { EXPERIENCE_YEARS } from "@/content/site";
 import { pageMetadata } from "@/lib/seo";
 
@@ -107,52 +105,6 @@ export default function HomePage() {
           intro="Six stages, each with a clear output. Technology speeds up discovery and screening; experienced recruiters make the judgement calls."
         />
         <ProcessExplorer />
-      </Section>
-
-      {/* 6. HireBridge360 Intelligence */}
-      <Section tone="navy" labelledBy="intelligence-heading" className="overflow-hidden">
-        <div aria-hidden="true" className="bg-grid-dark pointer-events-none absolute inset-0 [mask-image:radial-gradient(ellipse_at_top,black,transparent_70%)]" />
-        <div className="relative">
-          <SectionHeader
-            id="intelligence-heading"
-            onDark
-            title="Recruitment Meets Intelligent Technology."
-            intro="Introducing HireBridge360 Intelligence: our vision for a smarter, more connected recruitment ecosystem."
-            aside={
-              <ButtonLink href="/products" variant="light">
-                Explore HireBridge360 Intelligence
-              </ButtonLink>
-            }
-          />
-          <ol className="grid gap-4 md:grid-cols-2 lg:grid-cols-5">
-            {products.map((p, i) => {
-              const Icon = p.icon;
-              return (
-                <li
-                  key={p.id}
-                  className="relative flex flex-col rounded-[var(--radius-card)] bg-white/[0.04] p-6 ring-1 ring-white/10"
-                >
-                  <div className="flex items-center justify-between">
-                    <span className="grid size-10 place-items-center rounded-xl bg-blue/20 text-sky">
-                      <Icon className="size-5" aria-hidden="true" />
-                    </span>
-                    <span className="text-[0.8rem] font-medium text-white/40">
-                      {i + 1}. {p.stage}
-                    </span>
-                  </div>
-                  <h3 className="mt-6 text-[1.05rem] font-bold text-white">{p.name}</h3>
-                  <p className="mt-2 flex-1 text-[0.9rem] leading-relaxed text-white/60">{p.summary}</p>
-                  <StatusBadge status={p.status} className="mt-5 self-start" />
-                </li>
-              );
-            })}
-          </ol>
-          <p className="mt-8 max-w-3xl text-[0.88rem] text-white/50">
-            Status labels show where each product stands today. {statusMeta["in-development"].label}:{" "}
-            {statusMeta["in-development"].description.toLowerCase()} {statusMeta["coming-soon"].label}:{" "}
-            {statusMeta["coming-soon"].description.toLowerCase()}
-          </p>
-        </div>
       </Section>
 
       {/* 7. Industries */}
